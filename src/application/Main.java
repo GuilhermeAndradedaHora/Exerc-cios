@@ -1,6 +1,7 @@
 package application;
 
 import Entities.Employee;
+import Service.EmployeeService;
 
 import java.io.BufferedReader;
 import java.io.FileReader;
@@ -42,14 +43,10 @@ public class Main {
             System.out.println("Email of people whose salary is more than " + String.format("%.2f", salary) + ":");
             emails.forEach(System.out::println);
 
-            double sum = list.stream()
-                    .filter(e -> e.getName().charAt(0) == 'M')
-                    .map(e -> e.getSalary())
-                    .reduce(0.0, (x, y) -> x + y);
-            System.out.println("Sum of salary of people whose name starts with 'M': " + String.format("%.2f", sum));
-
             // Soma dos salarios de quem começa com a letra M
-            //double suma= ss.filteredSum(list, e -> e.getName().charAt(0) == 'M');
+            EmployeeService es = new EmployeeService();
+            double suma= es.filteredSum(list, e -> e.getName().charAt(0) == 'M');
+            System.out.println("Sum of salary of people whose name starts with 'M': " + String.format("%.2f", suma));
 
 
         } catch (IOException e){
